@@ -76,7 +76,7 @@ await runBars({
           pendingBasket.delete(fill.client_id);
           if (!basketExited && bar < EXIT_BAR) queue.unshift(item);
         }
-        pendingPacer.delete(fill.client_id);
+        if (pendingPacer.delete(fill.client_id)) pacerLastActionBar = bar - PACER_FLIP_BARS;
       }
     }
     if (state.warmingUp || bar < 0) return [];
